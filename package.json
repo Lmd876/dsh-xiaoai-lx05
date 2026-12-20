@@ -1,0 +1,33 @@
+{
+  "name": "dsh-xiaoai-lx05",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Localhost bridge from xiaogpt to a persistent DeepSeek Harness voice session with shared memory, tested on XiaoAi Speaker Play LX05 without flashing.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node gateway.mjs",
+    "check": "node --check gateway.mjs && node --check memory_mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "xiaomi",
+    "xiaomi-speaker",
+    "xiaoai",
+    "lx05",
+    "xiaogpt",
+    "deepseek-harness",
+    "dsh",
+    "tts",
+    "voice-assistant",
+    "mcp"
+  ],
+  "dependencies": {
+    "@agentclientprotocol/sdk": "0.21.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

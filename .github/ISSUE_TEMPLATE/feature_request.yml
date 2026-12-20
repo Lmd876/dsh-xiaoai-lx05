@@ -1,0 +1,28 @@
+name: Feature / adaptation idea
+description: 其他 DSH 版本、机型适配或功能建议（不含个人信息）
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想解决什么
+      description: 目标、限制与为什么当前版本不够。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 相关环境
+      description: 音箱型号、DSH 版本、操作系统；不要写账号、设备 ID 或路径。
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全边界
+      options:
+        - label: 我理解本项目默认只给语音会话 memory-only 工具，不建议为省事开放 shell/网络/通用文件权限。
+          required: true
+        - label: 本 Issue 不含凭据或个人数据。
+          required: true

@@ -1,0 +1,23 @@
+# Copy to your xiaogpt-dsh directory as config.yaml.
+# No Xiaomi password, verification code, API key, or device-specific ID belongs in a public repository.
+hardware: LX05
+# Numeric "mi_did" is shown by `miservice mina` after you log in to your own Xiaomi account.
+mi_did: "YOUR_DEVICE_DID"
+tts: mi                # Use the speaker's built-in Xiaomi TTS (the tested, lightweight path).
+stream: false          # v0.1 gateway gathers the full DSH turn and returns one reply.
+mute_xiaoai: true      # Pause XiaoAi's own answer before speaking the DSH answer.
+use_command: false     # The tested LX05 accepted MiNA text_to_speech; try true only if yours does not.
+keyword:
+  # Use a distinctive prefix rather than "请"/"帮我": those appear in everyday native
+  # commands such as "请问今天天气怎么样" or "帮我定个闹钟".
+  - "问问我的助手"
+start_conversation: "开始持续对话"
+end_conversation: "结束持续对话"
+# xiaogpt expects provider:model. This points its OpenAI-compatible client at the localhost gateway.
+model: "openai:dsh-xiaoai"
+api_format: chat
+api_base: "http://127.0.0.1:18765/v1"
+# Leave empty. The launcher reads the random localhost-only gateway token from
+# state/gateway-secret.json and passes it as OPENAI_API_KEY. See docs/SECURITY.md.
+api_key: ""
+prompt: "请用简短的口语回答。"
